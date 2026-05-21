@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.css": "/nebulosa/static/css/main.0c66b8fa.css",
+    "main.js": "/nebulosa/static/js/main.532f6ee4.js",
+    "static/js/453.25df50d3.chunk.js": "/nebulosa/static/js/453.25df50d3.chunk.js",
+    "static/media/planet.png": "/nebulosa/static/media/planet.5a9c71aefa64ecb85695.png",
+    "static/media/space.mp3": "/nebulosa/static/media/space.4c4574a420b2a2e26b80.mp3",
+    "static/media/blackhole.png": "/nebulosa/static/media/blackhole.bbdf6b32564649f7a9e4.png",
+    "static/media/planet2.png": "/nebulosa/static/media/planet2.04dd3329da952821fcd4.png",
+    "static/media/polaroidfav.jpeg": "/nebulosa/static/media/polaroidfav.d0779021b84a8ec36d97.jpeg",
+    "static/media/fav.jpeg": "/nebulosa/static/media/fav.bf4580051a98f5f0165c.jpeg",
+    "static/media/efeito.jpeg": "/nebulosa/static/media/efeito.3ddf4c5124881e6e65ae.jpeg",
+    "static/media/planet1.png": "/nebulosa/static/media/planet1.01ecde6f7dc03c472c6a.png",
+    "static/media/foto3.jpg": "/nebulosa/static/media/foto3.a906370762af7cc493e7.jpg",
+    "static/media/foto2.jpg": "/nebulosa/static/media/foto2.c0ee88fba355ca0d6aa3.jpg",
+    "index.html": "/nebulosa/index.html",
+    "main.0c66b8fa.css.map": "/nebulosa/static/css/main.0c66b8fa.css.map",
+    "main.532f6ee4.js.map": "/nebulosa/static/js/main.532f6ee4.js.map",
+    "453.25df50d3.chunk.js.map": "/nebulosa/static/js/453.25df50d3.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0c66b8fa.css",
+    "static/js/main.532f6ee4.js"
+  ]
+}
