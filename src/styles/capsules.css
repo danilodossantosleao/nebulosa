@@ -1,0 +1,184 @@
+.capsules-page {
+  min-height: 100vh !important;
+  height: auto !important;
+  width: 100%;
+  position: relative;
+  padding: 140px 12% 120px 12% !important; 
+  background: #04010b;
+  color: white;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden !important;
+}
+
+.capsules-header {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.capsules-header h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 900;
+  margin: 0 0 10px 0;
+  background: linear-gradient(to bottom, #fff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grid Layout */
+.capsules-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Card Base */
+.capsule-card {
+  position: relative;
+  padding: 40px;
+  border-radius: 32px;
+  background: rgba(15, 10, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  justify-content: space-between;
+  min-height: 320px;
+}
+
+/* Estilo para Disponível */
+.capsule-card.available {
+  border-color: rgba(168, 85, 247, 0.4);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.capsule-card.available .capsule-badge {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Estilo para Bloqueado */
+.capsule-card.locked {
+  opacity: 0.55;
+  border-color: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.capsule-card.locked h2 {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.capsule-card.locked .capsule-badge {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lock-countdown-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 15px;
+}
+
+/* Tipografia */
+.capsule-card h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0;
+}
+
+.capsule-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.7;
+  margin: 0;
+}
+
+/* Botão Abrir */
+.open-button {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: white;
+  color: #05010f;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 10px 20px rgba(255,255,255,0.05);
+}
+
+.open-button:hover {
+  background: #a855f7;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+}
+
+/* Caixa de Exibição de Mensagem no Modal */
+.capsule-content-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.capsule-content-box p {
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  opacity: 1 !important;
+  white-space: pre-line; /* Mantém as quebras de linha que vocês digitarem */
+}
+
+.capsule-date-sub {
+  font-size: 13px;
+  color: #a855f7;
+  font-weight: 600;
+  margin-top: -5px;
+  margin-bottom: 15px;
+}
+
+/* Label para inputs */
+.modal-label {
+  display: block;
+  font-size: 12px;
+  color: #a855f7;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* Ajuste específico para input de data nativo do navegador */
+.goal-modal input[type="date"] {
+  color-scheme: dark; /* Faz o calendário nativo abrir escuro e elegante */
+  font-family: inherit;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .capsules-page { padding: 40px 20px 80px 20px !important; }
+  .capsules-header h1 { font-size: 42px; }
+  .capsules-grid { grid-template-columns: 1fr; }
+  .capsule-card { padding: 30px; min-height: auto; }
+}

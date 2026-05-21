@@ -1,0 +1,273 @@
+/* ============================================================
+   BLINDAGEM DO SCROLL (FORÇA O CORPO DA PÁGINA A ACEITAR ROLAGEM)
+   ============================================================ */
+html, body {
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+}
+
+.goals-page {
+  min-height: 100vh !important;
+  height: auto !important;
+  width: 100%;
+  position: relative;
+  padding: 140px 12% 120px 12% !important; 
+  background: #04010b;
+  color: white;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow-y: visible !important; 
+  overflow-x: hidden !important;
+  pointer-events: auto !important; 
+}
+
+/* CURSOR GLOW */
+.cursor-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,85,247,.15), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+/* ESTRELAS CORES */
+.stars-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 50% 80%, rgba(168,85,247,.8), transparent),
+    radial-gradient(1px 1px at 70% 20%, #fff, transparent);
+  background-size: 500px 500px;
+  opacity: .5;
+  animation: starsMove 120s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-500px); }
+}
+
+/* NEBULOSAS */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .25;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nebula1 { width: 500px; height: 500px; background: #7c3aed; top: -150px; left: -100px; }
+.nebula2 { width: 400px; height: 400px; background: #2563eb; bottom: -150px; right: -100px; }
+
+/* GRID */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 90%);
+  opacity: .3;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* PLANETAS DECORATIVOS */
+.planet { position: absolute; border-radius: 50%; z-index: 1; pointer-events: none; }
+.planet-left {
+  width: 220px; height: 220px; top: 120px; right: -80px;
+  background: radial-gradient(circle at 30% 30%, #fff, #a855f7 20%, #4c1d95 70%);
+  box-shadow: inset -30px -30px 50px rgba(0,0,0,.7), 0 0 60px rgba(168,85,247,.4);
+}
+.planet-right {
+  width: 140px; height: 140px; bottom: 100px; left: -50px;
+  background: radial-gradient(circle at 30% 30%, #fff, #2563eb 20%, #172554 70%);
+  box-shadow: inset -20px -20px 40px rgba(0,0,0,.7), 0 0 40px rgba(37,99,235,.5);
+}
+
+/* HEADER */
+.goals-header { position: relative; z-index: 5; margin-bottom: 20px; }
+.small-tag {
+  display: inline-block; padding: 10px 18px; border: 1px solid rgba(168,85,247,.3);
+  border-radius: 999px; background: rgba(168,85,247,.08); margin-bottom: 20px; font-size: 12px; letter-spacing: 2px;
+}
+.goals-header h1 {
+  font-size: 64px; line-height: 1.1; font-weight: 900; margin: 0 0 10px 0;
+  background: linear-gradient(to bottom, #fff, #a855f7);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* BOTÃO DE LANÇAMENTO */
+.launch-mission-btn {
+  margin-top: 25px; padding: 16px 28px; border-radius: 18px; border: none; color: white;
+  font-weight: 700; background: linear-gradient(135deg, #7c3aed, #4f46e5); cursor: pointer;
+  box-shadow: 0 0 40px rgba(168,85,247,.35); transition: .35s;
+}
+.launch-mission-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 0 60px rgba(168,85,247,.5); }
+
+/* STATS GRID */
+.stats-grid {
+  position: relative; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 40px; margin-bottom: 40px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .08); padding: 25px; border-radius: 24px; backdrop-filter: blur(20px);
+}
+.clickable-box { cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.clickable-box:hover { transform: translateY(-2px); border-color: rgba(168, 85, 247, 0.4); }
+.stat-box h2 { font-size: 38px; margin: 0 0 5px 0; }
+.stat-box span { opacity: .6; letter-spacing: 2px; font-size: 11px; }
+
+/* FILTRO SELECIONADO */
+.stat-box.active-filter {
+  border-color: #a855f7 !important; background: rgba(168, 85, 247, 0.08) !important; box-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
+}
+
+/* CONTAINER DE CARDS */
+.goals-container-block { position: relative; width: 100%; z-index: 10; display: block !important; height: auto !important; overflow: visible !important; }
+.goals-vertical-stack { display: flex; flex-direction: column; gap: 20px; width: 100%; height: auto !important; overflow: visible !important; }
+
+.goal-card-isolated { position: relative; width: 100%; display: block; cursor: pointer; transition: transform 0.2s; }
+.goal-card-isolated:hover { transform: scale(1.005); }
+
+/* CARDS INTERNOS */
+.goal-card-inner {
+  position: relative; overflow: hidden; display: flex; gap: 25px; align-items: flex-start; padding: 30px !important; 
+  border-radius: 24px; background: rgba(15, 10, 30, 0.85); border: 1px solid rgba(255, 255, 255, .08);
+  backdrop-filter: blur(25px); width: 100%; box-sizing: border-box; transition: border-color 0.3s;
+}
+.card-expanded .goal-card-inner { border-color: rgba(168, 85, 247, 0.5); background: rgba(18, 12, 36, 0.95); }
+.goal-card-inner::before {
+  content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(168,85,247,.12), transparent 50%); pointer-events: none;
+}
+.card-particles { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.15) 1px, transparent 1px); background-size: 80px 80px; opacity: .15; pointer-events: none; }
+.goal-status-wrapper-fixed { position: relative; flex-shrink: 0; width: 80px; height: 80px; margin-top: 5px; }
+.goal-status-icon {
+  width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px;
+  background: rgba(255,255,255,.05); box-shadow: inset 0 0 20px rgba(255,255,255,.05), 0 0 30px rgba(168,85,247,.25);
+}
+.goal-content { flex: 1; min-width: 0; }
+.goal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.status-badge { padding: 6px 14px; border-radius: 999px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.status-badge.completed { background: rgba(34,197,94,.15); color: #4ade80; }
+.status-badge.active { background: rgba(168,85,247,.15); color: #c084fc; }
+.status-badge.pending { background: rgba(255,255,255,.08); color: #ddd; }
+
+.goal-id { opacity: .5; font-size: 13px; display: flex; gap: 15px; align-items: center; }
+.expand-indicator { color: #a855f7; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+
+.goal-content h2 { font-size: 28px; margin: 0 0 10px 0; font-weight: 700; color: #fff; }
+.goal-content p { opacity: .7; line-height: 1.6; word-break: break-word; font-size: 15px; margin: 0; }
+
+/* PROGRESSO */
+.progress-section { margin-top: 25px; margin-bottom: 5px; }
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+.mini-progress-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.mini-progress-fill { height: 100%; border-radius: 999px; }
+.mini-progress-fill.completed { background: #22c55e; }
+.mini-progress-fill.active { background: #a855f7; box-shadow: 0 0 20px #a855f7; }
+.mini-progress-fill.pending { background: #666; }
+
+/* BOTÕES */
+.progress-btn {
+  margin-top: 20px; padding: 12px 24px; border-radius: 12px; border: 1px solid rgba(168,85,247,0.4);
+  background: rgba(168,85,247,0.1); color: #c084fc; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.progress-btn:hover { background: #a855f7; color: white; transform: translateY(-2px); }
+
+/* DIÁRIO DE BORDO (ÁREA EXPANSÍVEL) */
+.mission-journal-section {
+  overflow: hidden;
+  width: 100%;
+}
+.journal-separator {
+  height: 1px; background: linear-gradient(90deg, rgba(168,85,247,0.4), transparent); margin: 25px 0;
+}
+.mission-journal-section h3 {
+  font-size: 18px; color: #fff; margin-bottom: 15px; font-weight: 600; letter-spacing: 0.5px;
+}
+.journal-logs-list {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; max-height: 250px; overflow-y: auto; padding-right: 5px;
+}
+.journal-log-item {
+  background: rgba(255,255,255,0.03); border-left: 3px solid #a855f7; padding: 12px 18px; border-radius: 0 14px 14px 0;
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+}
+.log-date { font-size: 11px; color: #a855f7; font-weight: bold; }
+.log-text { font-size: 14px !important; color: rgba(255,255,255,0.85) !important; line-height: 1.4 !important; }
+.empty-logs { font-size: 14px; opacity: 0.4; font-style: italic; margin: 15px 0; }
+
+.add-log-btn {
+  padding: 10px 20px; border-radius: 10px; border: 1px dashed rgba(168,85,247,0.5);
+  background: rgba(168,85,247,0.05); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.add-log-btn:hover { background: rgba(168,85,247,0.15); border-style: solid; transform: translateY(-1px); }
+
+/* PULSE ANIMATION */
+.active-pulse { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #a855f7; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.goal-modal { position: relative; overflow: hidden; width: 90%; max-width: 550px; padding: 45px; border-radius: 35px; background: #0a0614; border: 1px solid rgba(168,85,247,.3); }
+.modal-glow { position: absolute; width: 300px; height: 300px; background: #7c3aed; border-radius: 50%; filter: blur(120px); opacity: .15; top: -150px; right: -100px; }
+.goal-modal h2 { font-size: 36px; margin-bottom: 10px; color: #fff; }
+.goal-modal p { opacity: .6; margin-bottom: 30px; }
+.goal-modal input, .goal-modal textarea { width: 100%; padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); color: white; margin-bottom: 18px; outline: none; box-sizing: border-box; }
+.goal-modal textarea { min-height: 140px; resize: none; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 15px; }
+.modal-actions button { padding: 14px 22px; border: none; border-radius: 14px; cursor: pointer; font-weight: 600; }
+.modal-actions button[type="button"] { background: rgba(255,255,255,0.05); color: white; }
+.confirm-btn { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: white; }
+
+/* RESPONSIVIDADE */
+@media(max-width:768px){
+  .goals-page { padding: 40px 20px 80px 20px; }
+  .goals-header h1 { font-size: 42px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 15px; }
+  .goal-card-inner { flex-direction: column; text-align: center; padding: 25px; align-items: center; }
+  .goal-top { flex-direction: column; gap: 10px; margin-bottom: 20px; width: 100%; }
+  .goal-status-wrapper-fixed { margin-top: 0; }
+  .goal-id { justify-content: center; width: 100%; }
+  .journal-log-item { border-left: none; border-top: 3px solid #a855f7; border-radius: 0 0 14px 14px; text-align: center; }
+}
+
+/* NOVOS ESTILOS PARA ADIÇÃO/REMOÇÃO DE LOGS */
+.log-header-stack {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.delete-log-btn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0.4;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.delete-log-btn:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+}
+

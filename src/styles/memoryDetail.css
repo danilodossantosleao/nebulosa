@@ -1,0 +1,123 @@
+.memory-detail {
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #13001f,
+      #05010f
+    );
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 60px;
+
+  padding: 60px;
+}
+
+.memory-detail img {
+
+  width: 50%;
+
+  height: 700px;
+
+  object-fit: cover;
+
+  border-radius: 30px;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.memory-detail img:hover {
+
+  transform:
+    scale(1.02);
+}
+
+
+.memory-detail-content {
+
+  max-width: 500px;
+}
+
+.memory-detail-content span {
+
+  opacity: 0.6;
+
+  letter-spacing: 2px;
+}
+
+.memory-detail-content h1 {
+
+  font-size: 60px;
+
+  margin:
+
+    20px 0;
+}
+
+.memory-detail-content p {
+
+  font-size: 20px;
+
+  line-height: 1.8;
+
+  opacity: 0.8;
+}
+
+/* GLOW */
+
+.memory-detail::before {
+
+  content: '';
+
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  background:
+    radial-gradient(
+
+      circle,
+
+      rgba(120,80,255,0.18),
+
+      transparent 70%
+    );
+
+  top: -200px;
+  right: -200px;
+
+  filter: blur(80px);
+
+  z-index: 0;
+}
+
+/* GLASS */
+
+.memory-detail-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  backdrop-filter: blur(18px);
+
+  background:
+    rgba(255,255,255,0.04);
+
+  border:
+
+    1px solid rgba(255,255,255,0.08);
+
+  padding: 40px;
+
+  border-radius: 30px;
+}
